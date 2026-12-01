@@ -24,7 +24,7 @@ class Parser:
             self.advance()
             return token
         else:
-            raise KlyroParserError("this token is a bad boy")
+            raise KlyroParserError(f"Klyro: Parser Error: Expected {expected_type.name}, got {token.token_type.name} at line {token.line}, column {token.column}.")
 
     def parse_print_statement(self):
         self.expect(TokenType.PRINT)

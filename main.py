@@ -1,6 +1,6 @@
 import sys
-from lexer import Lexer
-from parser import Parser
+from lexer import Lexer, KlyroLexerError
+from parser import Parser, KlyroParserError
 
 language_name = "Klyro"
 extension = "kly"
@@ -11,13 +11,15 @@ if len(sys.argv) > 1 and sys.argv[1].endswith("." + extension):
     file_name = sys.argv[1]
     with open(file_name, "r", encoding="utf-8") as contents:
         source = contents.read()
-        lexer = Lexer(source)
-        tokens = lexer.tokenize()
-        parser = Parser(tokens)
-        statements = parser.parse()
-
-        for statement in statements:
-            print(statement.value)
+        try:
+            lexer = Lexer(source)
+            tokens = lexer.tokenize()
+            parser = Parser(tokens)
+            statements = parser.parse()
+            for statement in statements:
+                print(statement.value)
+        except (KlyroParserError, KlyroLexerError) as error:
+            print(error)
 else:
     print("Klyro: Error: This is not a valid Klyro file, please provide a valid .kly file.")
     sys.exit()
