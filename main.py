@@ -14,8 +14,10 @@ if len(sys.argv) > 1 and sys.argv[1].endswith("." + extension):
         lexer = Lexer(source)
         tokens = lexer.tokenize()
         parser = Parser(tokens)
-        statement = parser.parse_print_statement()
-        print(statement.value)
+        statements = parser.parse()
+
+        for statement in statements:
+            print(statement.value)
 else:
     print("Klyro: Error: This is not a valid Klyro file, please provide a valid .kly file.")
     sys.exit()

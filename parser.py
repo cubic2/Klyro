@@ -30,3 +30,13 @@ class Parser:
         self.expect(TokenType.PRINT)
         value_token = self.expect(TokenType.STRING)
         return PrintStatement(value_token.value)
+
+    def parse(self):
+        statements = []
+        while self.current_token().token_type != TokenType.EOF:
+            if self.current_token().token_type == TokenType.PRINT:
+                statement = self.parse_print_statement()
+                statements.append(statement)
+            else:
+                raise KlyroParserError("oh no unrecognised token!!!!!!!!!!!!!!!!!!!!")
+        return statements
