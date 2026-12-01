@@ -19,6 +19,9 @@ class Token:
         self.line = line
         self.column = column
 
+class KlyroLexerError(Exception):
+    pass
+
 class Lexer:
     def __init__(self, source):
         self.source = source
@@ -83,6 +86,10 @@ class Lexer:
         while self.current_char() and self.current_char() != '"':
             string += self.current_char()
             self.advance()
+        if self.current_char() == None:
+            raise KlyroLexerError(
+                f"Klyro: Unterminated string at line {self.line}, column {self.column}"
+            )
         self.advance()
         token = Token(TokenType.STRING, string, start_line, start_column)
         return token
@@ -103,6 +110,8 @@ class Lexer:
             return token
         elif current_char is None:
             return Token(TokenType.EOF, None, self.line, self.column)
+        else:
+            raise KlyroLexerError(f"Klyro: Error: Unexpected character '{current_char}' at line {self.line}, column {self.column}")
 
     def tokenize(self):
         tokens = []

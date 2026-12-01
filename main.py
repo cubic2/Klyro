@@ -2,14 +2,13 @@ import os
 import sys
 from lexer import Lexer
 
-source = "hello\nworld"
+source = 'print "Hello, Klyro!'
 lexer = Lexer(source)
 
-for _ in range(6):
-    lexer.advance()
+tokens = lexer.tokenize()
 
-print(lexer.current_char())
-print(lexer.line, lexer.column)
+for token in tokens:
+    print(token.token_type, token.value)
 
 # language_name = "Klyro"
 #extension = "kly"
