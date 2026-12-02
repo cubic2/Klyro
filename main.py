@@ -1,6 +1,7 @@
 import sys
 from lexer import Lexer, KlyroLexerError
 from parser import Parser, KlyroParserError
+from interpreter import Interpreter
 
 language_name = "Klyro"
 extension = "kly"
@@ -16,8 +17,8 @@ if len(sys.argv) > 1 and sys.argv[1].endswith("." + extension):
             tokens = lexer.tokenize()
             parser = Parser(tokens)
             statements = parser.parse()
-            for statement in statements:
-                print(statement.value)
+            interpreter = Interpreter()
+            interpreter.interpret(statements)
         except (KlyroParserError, KlyroLexerError) as error:
             print(error)
 else:
