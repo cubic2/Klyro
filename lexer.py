@@ -11,6 +11,10 @@ class TokenType(Enum):
     DIVIDE = auto()
     EQUALS = auto()
     EOF = auto()
+    STDOUT = auto()
+    ENDL = auto()
+    SEMICOLON = auto()
+    SHIFT_LEFT = auto()
 
 class Token:
     def __init__(self, token_type, value, line, column):
@@ -30,11 +34,14 @@ class Lexer:
         self.column = 1
         self.token_map = {
             "print": TokenType.PRINT,
+            "stdout": TokenType.STDOUT,
+            "endl": TokenType.ENDL,
             "+": TokenType.PLUS,
             "-": TokenType.MINUS,
             "*": TokenType.MULTIPLY,
             "/": TokenType.DIVIDE,
-            "=": TokenType.EQUALS
+            "=": TokenType.EQUALS,
+            ";": TokenType.SEMICOLON
         }
     
     def current_char(self):
@@ -103,6 +110,18 @@ class Lexer:
             return self.read_number()
         elif current_char and (current_char.isalpha() or current_char == '_'):
             return self.read_identifier()
+        elif current_char == "<":
+            start_line = self.line
+            start_column = self.column
+            self.advance()
+            if self.current_char() == "<":
+                token = Token(TokenType.SHIFT_LEFT, "<<", start_line, start_column)
+                self.advance()
+                return token
+            else:
+                raise KlyroLexerError(
+                    f"Klyro: Expected '<<' at line {start_line}, column {start_column}"
+                )
         elif current_char in self.token_map:
             token_type = self.token_map[current_char]
             token = Token(token_type, current_char, self.line, self.column)

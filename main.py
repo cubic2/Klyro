@@ -1,7 +1,7 @@
 import sys
 from lexer import Lexer, KlyroLexerError
 from parser import Parser, KlyroParserError
-from interpreter import Interpreter
+from interpreter import Interpreter, KlyroRuntimeError
 
 language_name = "Klyro"
 extension = "kly"
@@ -15,11 +15,13 @@ if len(sys.argv) > 1 and sys.argv[1].endswith("." + extension):
         try:
             lexer = Lexer(source)
             tokens = lexer.tokenize()
+            #for token in tokens:
+                #print(token.token_type, repr(token.value))
             parser = Parser(tokens)
             statements = parser.parse()
             interpreter = Interpreter()
             interpreter.interpret(statements)
-        except (KlyroParserError, KlyroLexerError) as error:
+        except (KlyroParserError, KlyroLexerError, KlyroRuntimeError) as error:
             print(error)
 else:
     print("Klyro: Error: This is not a valid Klyro file, please provide a valid .kly file.")

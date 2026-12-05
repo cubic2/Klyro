@@ -7,6 +7,10 @@ class PrintStatement:
     def __init__(self,value):
         self.value = value
 
+class StdoutStatement:
+    def __init__(self,value):
+        self.value = value
+
 class Parser:
     def __init__(self, tokens):
         self.tokens = tokens
@@ -31,11 +35,24 @@ class Parser:
         value_token = self.expect(TokenType.STRING)
         return PrintStatement(value_token.value)
 
+    def parse_stdout_statement(self):
+        self.expect(TokenType.STDOUT)
+        self.expect(TokenType.SHIFT_LEFT)
+        value_token = self.expect(TokenType.STRING)
+        self.expect(TokenType.SHIFT_LEFT)
+        self.expect(TokenType.ENDL)
+        self.expect(TokenType.SEMICOLON)
+
+        return StdoutStatement(value_token.value)
+
     def parse(self):
         statements = []
         while self.current_token().token_type != TokenType.EOF:
             if self.current_token().token_type == TokenType.PRINT:
                 statement = self.parse_print_statement()
+                statements.append(statement)
+            elif self.current_token().token_type == TokenType.STDOUT:
+                statement = self.parse_stdout_statement()
                 statements.append(statement)
             else:
                 raise KlyroParserError("oh no unrecognised token!!!!!!!!!!!!!!!!!!!!")
