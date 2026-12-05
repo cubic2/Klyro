@@ -1,1 +1,1 @@
-stdout << "Hello, Klyro!" << endl;
+stdout << "Hello " << "world!" << endl;

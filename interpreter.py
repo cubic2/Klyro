@@ -20,4 +20,5 @@ class Interpreter:
         print(statement.value)
 
     def execute_stdout_statement(self, statement):
-        print(statement.value)
+        finalStatement = "".join(statement.values) + "\n"
+        print(finalStatement, end="")

@@ -8,8 +8,8 @@ class PrintStatement:
         self.value = value
 
 class StdoutStatement:
-    def __init__(self,value):
-        self.value = value
+    def __init__(self,values):
+        self.values = values
 
 class Parser:
     def __init__(self, tokens):
@@ -38,12 +38,18 @@ class Parser:
     def parse_stdout_statement(self):
         self.expect(TokenType.STDOUT)
         self.expect(TokenType.SHIFT_LEFT)
-        value_token = self.expect(TokenType.STRING)
-        self.expect(TokenType.SHIFT_LEFT)
+        values = []
+        values.append(self.expect(TokenType.STRING).value)
+        while self.current_token().token_type == TokenType.SHIFT_LEFT:
+            self.expect(TokenType.SHIFT_LEFT)
+            if self.current_token().token_type == TokenType.ENDL:
+                break
+            if self.current_token().token_type == TokenType.STRING:
+                values.append(self.expect(TokenType.STRING).value)
         self.expect(TokenType.ENDL)
         self.expect(TokenType.SEMICOLON)
 
-        return StdoutStatement(value_token.value)
+        return StdoutStatement(values)
 
     def parse(self):
         statements = []
